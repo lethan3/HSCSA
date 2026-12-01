@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 November Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 November Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Funny Math\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Jeffrey Tong (edited with ai)\par}
+\vspace{11pt}
+Start with the equality from the source discussion,
+$ab=b^2/a$. For nonzero $a$ and $b$, multiply by $a$ and divide
+by $b$ to obtain $a^2=b$. Thus $a$ is determined by the
+square root of $b$ (with the sign selected from the problem's
+allowed domain). For integer output, compute an integer square root
+and verify it by squaring, rather than relying on a floating-point
+equality test. Substitute the candidate into the original equation
+to handle any boundary case in the stated domain.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Fiat Lux\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Turning on every bulb costs exactly $nb$ seconds, regardless of the
+route. Let $L$ and $R$ be the leftmost and rightmost bulb positions.
+The minimum walking distance is the shortest path starting at $0$
+and visiting both extremes:
+\[
+ D=
+ \begin{cases}
+   \max(|L|,|R|),&L,R\text{ are on the same side of }0,\\
+   |L|+R+\min(|L|,R),&L<0<R.
+ \end{cases}
+\]
+In the second case, visit the nearer extreme first, cross the whole
+hallway, and finish at the farther extreme. Any route must reach both
+extremes, so one of those two orders is optimal. The answer is
+$aD+nb$. Scan for the two extremes in $O(n)$ time and use 64-bit
+arithmetic.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. qpwoeirut and Investors\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Let's divide the problem into two cases: if there are any non-180 degree angles, and if there are only 180 degree angles.
+
+If a non-180 degree angle exists, it must have measure 90 or 270 degrees. Recall that the product of the slopes of the line segments forming the angle must be -1. However, as the absolute values of the slopes must be greater than or equal to 1, it follows that their slopes must be 1 and -1 in some order. From this, it follows that $|a_{i-1} - a_i| = 1$ for all $i$ in range.
+
+On the other hand, only having 180 degree angles means that the inputs form an arithmetic sequence, which can be checked by ensuring the value of $a_{i-1} - a_i$ is the same for all $i$ in range.
+
+If either of these conditions hold, we output \t{YES}. Otherwise, there must exist a non-right or straight angle, so we output \t{NO}.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Gunn and Teammaking\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+If $k<75$, the answer is zero. Otherwise, represent Ezra's $k$
+consecutive time units by the inclusive interval
+$[s,s+k-1]$. A student available on $[l_i,r_i]$ can share at least
+$75$ units exactly when
+\[
+ l_i+75-k\leq s\leq r_i-74.
+\]
+Students whose own interval has fewer than $75$ units contribute no
+valid starts. For every other student, add $+1$ at the left endpoint
+of this interval of feasible starts, and $-1$ immediately after its
+right endpoint. Sort all events and sweep from left to right,
+accumulating the active count. Its maximum is the answer.
+The transformation is equivalent to the original overlap condition,
+and the sweep considers every point where that count can change.
+The time is $O(n\log n)$ and the memory is $O(n)$.
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Pichu and Pentominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 82.00bp 40.00bp 55.00bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{pichu\_pentomino.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=2,trim=40.00bp 232.00bp 40.00bp 55.00bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{pichu\_pentomino.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Landlord Pichu\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+We claim that a construction exists if and only if $k \leq \left\lceil \frac{mn}{2} \right\rceil$.
+
+For the if direction, color the grid as a checkerboard with the top-left corner having a \t{0}. Now, there are $\left\lceil \frac{mn}{2} \right\rceil$ rooms, and we can fill any rooms with \t{1} to decrease the number of rooms if necessary.
+
+For the only if direction, take any configuration of rooms and unravel the cells into a line by snaking through the grid. Every room is now split into one or more rooms from this process. It is also clear that rooms must be separated by \t{1}'s in the line, so if there are $k$ rooms, at least $2k - 1$ grid cells are required to form these rooms. This gives the desired inequality.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Lunchbox and Chess\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Make a graph whose vertices are the pawns and whose edges join two
+pawns when they share a row, column, or diagonal. A zero-sadness move
+from one pawn to another is possible along such a line. For each of
+the four line types, group pawns by row, column, $r-c$, or $r+c$,
+sort each group along its line, and union consecutive members.
+Unioning only consecutive members gives the same connected
+components as unioning every aligned pair.
+
+Within one component, all pawns can be captured without visiting an
+empty square: keep a spanning tree of the pawn-line graph, travel
+through still-present pawns, and capture its leaves while retaining a
+chosen root until last. This also lets the route finish at a desired
+pawn. To go from one component to another, one empty landing is
+necessary, because distinct components have no aligned pawns.
+One is sufficient: move from a pawn along its row to the intersection
+with the target pawn's column, then move along that column. If the
+intersection contained a pawn, both components would already be
+connected, so it is empty.
+
+If the initial lunchbox square is aligned with any pawn, it enters a
+component without sadness; otherwise its first landing must be empty.
+Therefore, for $C$ pawn components, the answer is $C-1$ in the first
+case and $C$ in the second. Sorting and DSU take $O(n\log n)$ time.
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Bucket Potato\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ritwin Narra\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+Sweep the cells in increasing order of height. At height $h$, activate
+all cells of that height, then union each with active orthogonal
+neighbors. Store each component's cell count and its smallest and
+largest row and column. Process the whole equal-height batch before
+counting anything, since a bucket requires the interior maximum to
+be strictly below the border height.
+
+An active component is a filled rectangle exactly when its cell count
+equals the area of its bounding box. It can be a bucket when that box
+is strictly inside the grid. At the first height where such a
+component appears, every cell immediately across a noncorner side
+of its box is inactive, hence has greater height. Its own cells have
+height at most $h$, so $p=h+1$ satisfies the bucket condition.
+Conversely, a valid bucket's brown cells become exactly one such
+component when their maximum height is processed: a lower-height
+path leaving the rectangle would cross a blue side cell, which is
+impossible.
+
+Only components changed by the current height need examination.
+Count each qualifying root once after all unions for that height;
+clear its changed flag to avoid repeats. Bucket cells by their
+integer height ($h_{i,j}\leq 2\cdot10^5$), as the jury model does.
+This gives $O(nm+H)$ bucket work and near-linear DSU work, where
+$H=2\cdot10^5$.
+
+\end{document}

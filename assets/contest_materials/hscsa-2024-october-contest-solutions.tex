@@ -1,0 +1,155 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2024 October Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2024 October Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Lunchbox and Reducing\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=45.00bp 632.26bp 52.00bp 90.75bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Array Matching\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Gabriel Xu\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=45.00bp 486.29bp 52.00bp 192.97bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Lunchbox and Removing Edges\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+The surviving edges must form a tree, so exactly $n-1$ of the $m$
+drawn edges must remain. Let $q=\lfloor n/k\rfloor$. Exactly
+$\binom q2$ possible edges have both endpoints divisible by $k$;
+these are the only edges the removal step can delete. Thus a
+necessary condition is
+\[
+ n-1\leq m\leq n-1+\binom q2.
+\]
+It is also sufficient. Since $k\geq2$, the path
+$1-2-\cdots-n$ uses no edge between two multiples of $k$.
+Draw this path, then draw any $m-(n-1)$ distinct removable edges.
+After removal, exactly the path remains. Test the displayed bounds
+for each case, using 64-bit arithmetic for the binomial coefficient.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Lunchbox and Grid Sort\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=45.00bp 170.21bp 52.00bp 463.54bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Pichu and Bonus Polyominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=45.00bp 48.15bp 52.00bp 655.02bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\begin{center}
+\includegraphics[page=2,trim=45.00bp 701.69bp 52.00bp 70.90bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Untangling Goats\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Bing-Dong Liu\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=45.00bp 602.38bp 52.00bp 123.55bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Jeffrey and Army (Easy Version)\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=45.00bp 433.65bp 52.00bp 223.30bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Jeffrey and Army (Hard Version)\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=45.00bp 299.75bp 52.00bp 388.98bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{aejofpijdaklfjewpfajdiopafwje.pdf}
+\end{center}
+
+\end{document}

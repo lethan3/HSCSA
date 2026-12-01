@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 January Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 January Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. A Very Simple Game\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=110.00bp 255.19bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Palindrome Enjoyers\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=110.00bp 255.19bp 110.00bp 143.04bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Rigging a Game\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=3,trim=110.00bp 489.00bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=4,trim=110.00bp 116.55bp 110.00bp 131.46bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Fibonacci Operations\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=5,trim=110.00bp 556.75bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=6,trim=110.00bp 204.22bp 110.00bp 131.46bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. CodeTiger Orz\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=7,trim=110.00bp 568.71bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=8,trim=110.00bp 116.55bp 110.00bp 131.46bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=9,trim=110.00bp 266.68bp 110.00bp 134.75bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{F1}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F1. Even Removals (Easy Version)\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=10,trim=110.00bp 437.20bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=11,trim=110.00bp 116.55bp 110.00bp 131.46bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=12,trim=110.00bp 124.22bp 110.00bp 123.79bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{F2}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F2. Even Removals (Hard Version)\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=10,trim=110.00bp 437.20bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=11,trim=110.00bp 116.55bp 110.00bp 131.46bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=12,trim=110.00bp 124.22bp 110.00bp 123.79bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_2\_Solutions.pdf}
+\end{center}
+
+\end{document}

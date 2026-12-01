@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 May Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 May Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Pichu and Boxes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 702.07bp 44.28bp 75.10bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Pichu and BKPT\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 581.18bp 44.28bp 168.36bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Pichu and Garden\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 484.45bp 44.28bp 291.12bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Pichu and Teams\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 366.38bp 44.28bp 387.86bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Pichu and Dominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+The answer is possible exactly when $k\geq n/2$. For necessity,
+suppose there are fewer than $n/2$ dominoes. Fewer than $n$ cells
+are occupied, so some row and some column are both entirely empty.
+These lines divide the occupied cells into quadrants. In one
+nonempty quadrant, orient both axes toward the empty lines and
+choose an occupied cell maximizing the sum of its oriented
+coordinates. Whichever way its domino lies, its forward end has a
+free square immediately beyond it: an occupied square there would
+have a larger coordinate sum. Thus that domino can slide along its
+length, contradicting gridlock.
+
+For construction, put $q$ complete horizontal rows immediately
+above the bottom two rows, where
+\[
+q=\min\!\left(n-2,\left\lfloor\frac{k}{n/2}\right\rfloor\right),
+\qquad v=k-q(n/2).
+\]
+Each full horizontal row holds $n/2$ dominoes and locks them
+against the left and right boundaries. Put $v$ vertical dominoes
+in distinct columns of the bottom two rows. For $n\geq4$, a
+complete horizontal row is directly above them and the board
+boundary is directly below, so they cannot slide along their
+length. When $n=2$, the top and bottom boundaries themselves
+lock the vertical dominoes; here $q=0$ and $v=k$.
+The bounds on $k$ give $0\leq q\leq n-2$ and $0\leq v\leq n$.
+Print \texttt{LR} for each horizontal domino, \texttt{U}/\texttt{D}
+for vertical ends, and dots elsewhere. The grid is built in
+$O(n^2)$ time.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Pichu and Triangle Equality\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 182.79bp 44.28bp 598.54bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Pichu and Starfruit\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=40.00bp 64.72bp 44.28bp 689.51bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Pichu and Chocolate\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=40.00bp 665.59bp 44.28bp 73.51bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{may\_solutions.pdf}
+\end{center}
+
+\end{document}

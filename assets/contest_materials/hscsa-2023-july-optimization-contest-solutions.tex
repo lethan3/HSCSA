@@ -1,0 +1,76 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 July Optimization Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 July Optimization Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Interview\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+There is no exact answer for this interactive scoring task. Candidate
+quality tends to rise with index, but ten positions are forcibly bad.
+An inexpensive baseline rejects early candidates and concentrates
+interviews in a later contiguous range, reducing the span term
+$mx-mn$ in the score. The intermediate count of bad candidates
+after position $50$ can be used to adjust the estimated quality of
+the remaining pool.
+
+For a candidate whose estimated probability of being good is $p$,
+the full interview has a pass probability
+$0.9p+0.1(1-p)$, and the preliminary interview has a pass
+probability $0.8p+0.2(1-p)$. If both stages are used, a good
+candidate is accepted with probability $0.8\cdot0.9=0.72$,
+while a bad candidate is accepted with probability
+$0.2\cdot0.1=0.02$. These numbers quantify the tradeoff:
+two stages cost more time but sharply reduce the chance of accepting
+a bad candidate, which makes the score zero. Instant acceptance is
+especially risky for the same reason.
+
+Simulate plausible monotone quality profiles and forced-bad
+positions to choose an interview window and a policy for each
+estimated $p$. Track the distribution of accepted good and bad
+candidates, not just their expectation: a positive score requires
+at least five accepted good candidates and no accepted bad ones.
+Read every verdict and the midstream count in the required order,
+flush after every output, and keep the policy within the interaction
+protocol. This is a valid heuristic framework, not an optimality
+claim.
+
+\end{document}

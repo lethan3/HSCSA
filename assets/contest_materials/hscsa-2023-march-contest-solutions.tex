@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 March Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 March Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Keep Dividing and Nobody Explodes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+Follow the specified process. While $n>1$, divide by $2$ if
+$n$ is even. Otherwise, divide by $3$ if $n$ is divisible by $3$;
+if it is not, print \texttt{NO}. If the process reaches $1$,
+print \texttt{YES}. Every safe division decreases $n$, so there
+are $O(\log n)$ iterations. Equivalently, remove all factors of
+$2$ and then all factors of $3$ and check that nothing remains,
+but the direct simulation makes the even-before-odd rule clear.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. 2-Sudoku\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that the circular shifts of the first row have the property that all of the values at each index are different. Additionally, shifting the row twice guarantees that all four of the values in indices 1 and 2 are different, as well as all four of the values in indices 3 and 4, satisfying the $2 \times 2$ grid restrictions. We can do the same with the third and fourth rows. This yields a construction of having the following rows be the first row shifted by 2, 1, and 3 positions to the right.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Pichu and Gears\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that due to the way that the gears are connected, the number of teeth of each gear that passes through a certain point per second is the same for all gears. Thus, the RPS of the last gear is the number of teeth on the first gear divided by the number of teeth on that gear. Thus, we should place the gear with the most teeth first, and the gear with the least teeth last. To do this, we can either search for each of these gears and insert them into the correct positions (making sure to take care of the edge case $N = 1$), or sort the gears in decreasing order of number of teeth.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Letter Shuffle\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+First, we can make any arbitrary string that satisfies the differences in $d$ by setting the first character to \t{a}, and adding/subtracting from the last character accordingly to append the next characters. We may end up with some negative characters below \t{a} but we can ignore this for now.
+
+Notice that the lowest characters of the shuffled string and the original string must match. Thus, we can find the lowest character in our arbitrary string then increase it to the lowest character in the shuffled string. Now, this is the only string that satisfies the differences in $d$ while containing the same lowest character in the shuffled string. We can now check that our answer is indeed a shuffled variant of the shuffled string (which can be done by comparing the counts of each letter, or using a multiset). If so, we print out this string, while otherwise, we state that no answer exists.
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Reverse Then Flip\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that the difference between the number of \t{1}'s in even positions and the number of \t{1}'s in odd positions never changes, regardless of the operations done. It is also always possible to construct the lexicographically minimial string with the same difference as follows:
+
+Take the first \t{1}. If there are no \t{1}'s in positions of opposite parity that occur after this character, then we have already reached the lexicographical minimum. Otherwise, flip the even-length substring with these two characters at its ends. 
+
+Thus, the lexicographically minimal string is the one which removes all possible \t{1}'s from opposite parities, and shifts all the remaining \t{1}'s to the rightmost indices of the same parity.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Line Reflecting 1\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+To simplify the problem, shift everything $x$ units left and $y$ units down, so you start at $(0,0)$. Also note that we can consider $x$-coordinates and $y$-coordinates separately.
+
+Note that reflecting across the line $y = b_i$ is the same as applying the transformation $x \mapsto 2b_i - x$. As we can use multiple lines, it turns out that we want to find the maximum absolute value of $2b_{d_1} - 2b_{d_2} + 2b_{d_3} - \dots$ where $d_i$ are distinct numbers from $1$ to $m$ (not necessarily all of them).
+
+Suppose we wanted to make this value as large as possible. Then, we would ensure $b_{d_1}$ is positive, $b_{d_2}$ is negative, and so on. While there are still positive and negative integers left, adding more can only increase the score, and it does not matter what order we add them in.
+
+We can also make this value as small as possible by ensuring $b_{d_1}$ is negative, $b_{d_2}$ is positive, and so on.
+
+Executing both ways will give us the largest and smallest possible values of the signed $x$-distance, so we take the maximum of their two absolute values to get our answer for the $x$-coordinate. Then, apply the same method for the $y$-coordinate, and sum the two answers to get the maximum Manhattan distance.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Geometric Sequence LIS\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Ethan Lee\par}
+\vspace{11pt}
+Consider the longest increasing subsequence of the entire array; let it have length $\ell$. Note that from this, there must exist elements of the array which have LISs starting from them of length $m$ for all $1 \leq m \leq \ell$. To see this, take the $(\ell - m + 1)^\text{th}$ element of that longest increasing subsequence. 
+
+From here we can see that if a sequence $v_i$ exists with LIS lengths of $b_1, b_2, \dots, b_k$, there must exist a sequence with LIS lengths of $c_1, c_2, \dots, c_k$ if $c_i \le b_i$ for all $i$. This implies that we should always aim for the minimum possible geometric sequence, which can be shown to be the powers of $2$ starting from $1$. Thus, we should check if the LIS of the entire array has a length of at least $2^{k-1}$; if so, then our construction is the first, second, fourth\dots element of the LIS from the back.
+
+\end{document}

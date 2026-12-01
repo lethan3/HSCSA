@@ -34,7 +34,4 @@ picture purple;
 drawMark(purple, color(97,0,255), color(192,145,255), color(162,81,255));
 shipout("hscsa-purple", purple);
 
-picture wordmark;
-add(wordmark, blue);
-label(wordmark, "\scalebox{10}{\textsf{HSCSA}}", (280,0), E, fontsize(24));
-shipout("hscsa-wordmark", wordmark);
+// Run generate-wordmark.py after exporting hscsa-blue.svg.

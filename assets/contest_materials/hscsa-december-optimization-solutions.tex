@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA December Optimization Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA December Optimization}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Politics\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+This is a scored construction problem rather than an exact
+optimization task. A useful baseline is to turn the board into a
+Hamiltonian snake path: visit one row left to right, the next right
+to left, and so on. Any contiguous segment of this path is connected,
+so cutting it into segments always yields valid districts.
+
+For a chosen number $d$ of districts, first try sizes that differ by
+at most one. Write $n^2=ad+r$; use $d-r$ districts of size $a$ and
+$r$ of size $a+1$. A dynamic program can choose which segments receive
+the larger size. At state $(i,j)$, $i$ districts have been made and
+$j$ of them are large, so the processed prefix has length $ai+j$.
+Using a prefix sum of Optimization votes on the snake, evaluate the
+next size-$a$ or size-$(a+1)$ segment in $O(1)$ and maximize the
+number of winning districts. Retain predecessor choices to reconstruct
+the partition. A partition is electorally valid if at least
+$\lceil d/2\rceil$ districts win.
+
+Try both row and column snakes, both traversal directions, and a range
+of $d$ values. Compute the stated score for each valid partition and
+output the best found. If equal-size partitions fail, permit a small
+range of sizes and optimize the same dynamic program over feasible
+segment lengths. Every produced district remains connected; the
+heuristic has no guarantee of attaining the maximum score.
+
+\end{document}

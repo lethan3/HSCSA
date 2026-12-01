@@ -1,0 +1,76 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 August Optimization Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 August Optimization Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Cops and Robbers\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+This interactive task awards points for catching Bob early while keeping
+the blocking and travel penalties small. It has no unique optimal
+algorithm. Precompute all-pairs shortest-path distances by BFS from
+each vertex. At each turn, Bob's current vertex and Alice's vertex
+are known. For any proposed roadblock set, form Bob's legal
+nonteleport destinations: his own vertex and its unblocked neighbors,
+or his current vertex if all are blocked. Retain the five destinations
+farthest from Alice as the stated random-choice rule requires. Do the
+same for the unblocked teleport destinations. These two sets, weighted
+by the current teleport probability, give an estimated distribution
+of Bob's next vertex.
+
+Evaluate candidate block sets and Alice destinations against that
+distribution. The immediate capture probability is the probability
+assigned to Alice's chosen vertex. Penalize blocking by the stated
+$k^4(101-t)$ term and longer moves by the stated distance-dependent
+term. A small lookahead can value positions from which Bob is easier
+to catch next turn. Include the postponement action as another
+candidate, accounting for its cost and its $0.05$ increase to future
+teleport probability. A practical search can enumerate no blocks,
+single blocks, and a few blocks around Bob; searching all subsets is
+unnecessary for a valid heuristic.
+
+After printing the chosen action, flush output, read Bob's reported
+vertex, and terminate immediately on capture. Recompute the
+distribution from the new state on the next turn. The protocol and
+penalty equations must match the statement exactly; the quality of
+the resulting policy is empirical rather than guaranteed.
+
+\end{document}

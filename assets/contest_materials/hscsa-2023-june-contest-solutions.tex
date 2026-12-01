@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 June Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 June Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Ezra and Digit Sum\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+A brute force searching all integers starting from 1 suffices, as the highest possible answer we can get is $10^6$.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Daniel and Gift Boxes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that first of all, ``containing`` is transitive: if box $A$ contains box $B$ which contains box $C$, then box $A$ contains box $C$. 
+
+Let $\max_i$ be the maximum of $l_i$, $w_i$, and $h_i$ for each $i$. For two box indices $i$ and $j$, if $\max_i > \max_j$, then the maximum dimension of box $i$ cannot fit inside any dimension of box $j$. Thus, if all the boxes are indeed from the same set, then it follows that their order must be the same order when sorting by $\max_i$.
+
+Now, we just need to check that box $i$ is contained by box $i + 1$ for each $i$. To do this, sort each of $l_i, w_i, and h_i$ into $a_i$, $b_i$, and $c_i$. Now, if box $i$ can be contained by box $i + 1$ in any orientation, it follows that $a_i < a_{i+1}$, $b_i < b_{i+1}$, and $c_i < c_{i+1}$. The implication clearly works in the reverse direction, so we can just check if this is true for each pair of adjacent boxes.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Ritwin and Comparisons\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Intersect all inequality observations to obtain an inclusive integer
+range $[L,R]$. For example, $x>y$ changes $L$ to
+$\max(L,y+1)$; $x\leq y$ changes $R$ to $\min(R,y)$.
+An equality is a candidate value; if there are two distinct equality
+values, the answer is immediately zero. After reading all
+observations, an equality candidate is valid exactly when it lies in
+$[L,R]$ and appears in no inequality exclusion.
+
+If there is no equality, the promise in the statement ensures that
+the inequalities yield a finite interval. Start with
+$\max(0,R-L+1)$ and subtract each distinct \texttt{!=} value
+lying inside it. The input guarantees distinct right-hand-side
+values, but a set makes the counting rule robust. Contradictory
+bounds give zero. Each observation is processed a constant number
+of times, so the algorithm is $O(n)$ expected time with a hash set
+or $O(n\log n)$ with sorting.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Alex and Expo Markers\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Notice that if there are ever two markers joined which are not consecutive or in the right order, we must eventually split these markers apart. We can do all of these splits at the beginning.
+
+Now, we are left with several swords which are consecutive sequences of integers in the right order. It turns out that given a sword which ends in the integer $x \neq N$, there must exist a sword which begins with $x + 1$. We can show this by removing this sword from the counts of markers; then, there are $K - 1$ markers of color $x$ and $K$ markers of color $x + 1$. Since there are more $x + 1$ markers than $x$ markers, a sword must exist which has an $x + 1$ marker and no $x$ marker; it must start with $x+1$. Given this, if the number of remaining swords is $s$, we can always join them correctly in $(s - 1) - (k - 1) = s - k$ operations.
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Pichu and Triominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+For the cases where $N$ or $M$ is divisible by 3, we can clearly fill the entire box with dominoes.
+
+For the cases where $N$ is equivalent to 1 modulo 3, filling all rows but the last, then filling the remaining row starting from the left, will either fill all but 1 or 2 squares. As triominoes are 3 squares, we clearly can't do better than this. The case where $M$ is equivalent to 1 modulo 3 proceeds similarly.
+
+We need some casework for when $N$ and $M$ are both 2 modulo 3. If either is equal to 2, we can't do better than filling each of the 2 rows/columns greedily. Otherwise, both $N$ and $M$ are greater than or equal to 5. We can fill in a corner of the grid with this configuration:
+
+\begin{center}
+\includegraphics[scale=0.5]{five_sol.png}
+\end{center}
+
+The remaining part of the grid can be split into rectangles which have a side length divisible by 3, which we can tile.
+
+In any case, the answer is $\left\lfloor\frac{NM}{3}\right\rfloor$, except when $N$ or $M$ equals 2 and both are equivalent to 2 modulo 3, where the answer is instead $\left\lfloor\frac{NM}{3}\right\rfloor - 1$.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. CodeTiger and BucketPotato, Sitting in a Tree\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Consider a variant of the problem where you add weights in a specified order. You can only add weights to nodes which aren't children of nodes which have had weight added them; e.g. you can only add weights ``up'' the tree. Now, it's clear this doesn't change the answer of the problem, and that we must make sure every node is balanced before balancing its parent. Thus, this lends itself to a dynamic programming algorithm from the bottom of the tree; for each node, we balance each of the children, then we add weight to the children to balance the node itself.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Jeffrey and Graham Crackers\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Let $E(n,m)$ be the expected number of days needed to eat an
+$n$-by-$m$ rectangle, with $E(0,m)=E(n,0)=0$.
+The first chosen cracker uses one day. If it is at $(i,j)$, the
+remaining crackers form four independent rectangles with dimensions
+\[
+(i-1,j-1),\quad(i-1,m-j),\quad(n-i,j-1),\quad(n-i,m-j).
+\]
+Their expected days add, regardless of which rectangle is chosen
+next from the jar. Averaging over the $nm$ possible first crackers
+counts every earlier rectangle size four times, giving
+\[
+E(n,m)=1+\frac{4}{nm}
+       \sum_{0\leq a<n}\sum_{0\leq b<m}E(a,b).
+\]
+The zero-width and zero-height terms contribute zero.
+
+Maintain a two-dimensional prefix sum of already computed $E$
+values. Fill the table in increasing row and column order; the
+double sum for $E(n,m)$ is then one prefix query. Finally print
+$E(N,M)$ with enough decimal precision. This takes $O(NM)$
+time and space.
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Alex and Revolt\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+We can show that the maximum arrival time is at most $2$ through induction:
+
+Clearly, the premise holds for $N = 1$. Suppose that the premise for $N$ holds; we wish to prove that the premise holds for $N + 1$. Let the host city for a configuration of $N$ cities be $h$. Then, when adding another city $p$ and the roads between each of the previous cities to this one, either of the following must hold:
+
+\begin{itemize}
+\item The new city $p$ has a road to a city which has a road to $h$, or $p$ has a road to $h$; 
+\item The maximum distance from $p$ to $h$ exceeds $2$, or a route from $p$ to $h$ does not exist.
+\end{itemize}
+
+In the first case, $h$ is still a possible host city, so we are done.
+
+In the second case, we show that $p$ is a possible host city.
+
+\begin{itemize}
+\item As $p$ does not point to $h$, $h$ must point to $p$. Thus, all cities which can travel to $h$ with one road must be able to travel to $p$ in two.
+\item Consider all cities which take two roads to travel to $h$. They must point to a city which takes one road to travel to $h$. However, these cities must point to $p$; if $p$ were to point one of these cities, $p$ would be able to travel to $h$ in two hours and $h$ would be a possible host city, contradiction. This, all cities which take two roads to travel to $h$ take one road to travel to $p$.
+\end{itemize}
+
+Thus, either way $p$ or $h$ is a possible host city with a maximum travel time of $2$. 
+
+We can simulate this proof to construct by adding the cities one at a time, keeping track of the cities which take 1 ($A$) or 2 ($B$) roads to travel to the host city. Then, adding a new city, check if this city points to the host city or points to a city in $A$. If it does, add $p$ to $A$ or $B$ accordingly. Else, clear $A$ and $B$ then add all cities which can travel to $p$ directly in $A$, then add the rest of the cities to $B$. The time complexity is $O(N^2)$.
+
+\end{document}

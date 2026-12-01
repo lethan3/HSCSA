@@ -1,0 +1,236 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2024 April Fools Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2024 April Fools Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Guess the Formula\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Jeffrey Tong (edited with ai)\par}
+\vspace{11pt}
+The setters' discussion gives the missing rule: a setter submits $0$ before the contest.
+Both the bitwise AND and the product of a set containing $0$ are $0$.
+Adding submissions changes neither value. Print \texttt{0}.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Lunchbox Orz\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by Ezra Furtado-Tiwari (edited with ai)\par}
+\vspace{11pt}
+The problem asks for the author's Discord handle. Ezraft posted the proposal
+with a title meant to make contestants guess hihitherethere.
+Print \texttt{ezraft}. There is no input.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Pichu and Heptominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+The answer is just always \texttt{NO} because there's a heptomino with an unreachable hole in it.
+\begin{center}
+\includegraphics{hole-hepto.png}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Chunky\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Daniel Kim (edited with ai)\par}
+\vspace{11pt}
+The title refers to \emph{Chunky Turnips}, one of izhang's Discord usernames.
+Read the main colors in the profile picture from top to bottom: red, white,
+green, purple, white. Given $n$, print the $n$th color in lowercase.
+
+\begin{center}
+\includegraphics[width=1.65in]{chunky-turnips-avatar.png}
+
+{\small Chunky Turnips' Discord profile picture}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Connected!\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Ethan Lee (edited with ai)\par}
+\vspace{11pt}
+The clue \texttt{HSCSA!} points to the graph in the HSCSA logo.
+Print \texttt{YES} if and only if the two given nodes are directly
+connected by an edge. A path through other nodes does not count.
+
+Number the six vertices around the perimeter. The edges are the six
+cycle edges and the inner triangle on vertices $1$, $3$, and $5$.
+For distinct labels $x,y$, answer \texttt{YES} if $|x-y|$ is $1$
+or $5$, or if both labels are odd. Otherwise print \texttt{NO}.
+The sample $1,3$ uses an edge of the inner triangle.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Template Treap Troblem\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Daniel Kim (edited with ai)\par}
+\vspace{11pt}
+The input only allows types $1$ through $7$. Type $7$ asks for the total sum.
+Reversal, swapping disjoint subarrays, and rotation reorder values.
+Alternating $+v$ and $-v$ on an even-length interval cancels. The remaining
+updates move an interval's sum to one endpoint and zero the rest.
+Compute the initial sum, consume each update's arguments, and print that
+sum at each type-$7$ query. This takes $O(n+m)$ time and $O(1)$ auxiliary space.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. ugh i failed usaco dirt.\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Daniel Kim (edited with ai)\par}
+\vspace{11pt}
+The title comes from the USACO \emph{Even Cows} copypasta:
+
+\begin{quote}
+ugh i failed usaco dirt. the first problem, “even cows”, was about finding
+if N was even and the limits were 1 \textless{}= N \textless{}= 10\textasciicircum{}9
+and it was so hard. my first idea was to store an array of all even numbers
+in the world but it said memory limit exceeded for some unknown reason.
+then i realized exactly what the problem was. i was using to much memory!!
+so i reduced the array size to 10\textasciicircum{}5, and it passed the sample
+test case :). but for the rest of the test cases, it had an exclamation
+mark for some reason. i must have not added enough for loops and recursion.
+so then i added infinite recursion and resubmitted, and was sooo
+disappointed when it time limit exceeded on the first test case :(. but
+at least the code ran, unlike when it was just a big fat exclamation mark,
+so it was an improvement i guess. but right as i was about to submit again,
+the 4 hr time limit passed, and i ran out of time. does anyone know how to
+solve this problem??
+\end{quote}
+
+The opening sentence gives the rule. Print \texttt{YES} if $n\bmod 2=0$
+and \texttt{NO} otherwise.
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. ZIP Code\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Jeffrey Tong (edited with ai)\par}
+\vspace{11pt}
+The intended way to discover the hidden input was to submit guesses and use
+the verdict as a comparison oracle. Binary-search the possible integer value:
+read the number reported by the checker, and use the verdict to learn whether
+the hidden value is higher or lower. This recovers the ZIP code with only a
+logarithmic number of submissions.
+
+Then search the participant information for that ZIP code. The recovered ZIP
+\texttt{47434} identifies Harrodsburg, Indiana; the contest asks for the city
+in lowercase, so print \texttt{harrodsburg}.
+\clearpage
+\renewcommand{\problemindex}{I}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem I. Happy Thanksgiving\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Ethan Lee (edited with ai)\par}
+\vspace{11pt}
+Thanksgiving hints at a turkey. In bowling, a turkey is three consecutive
+strikes, and a strike knocks down all ten pins. Print \texttt{YES} if there
+are three consecutive tens. A longer run qualifies too. One scan tracking
+the current run takes $O(n)$ time and $O(1)$ space.
+\clearpage
+\renewcommand{\problemindex}{J}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem J. IlIIllIIlIIllIllIlII\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Ethan Lee (edited with ai)\par}
+\vspace{11pt}
+The two versions of the title use capital \texttt{I} and lowercase
+\texttt{l}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Contest list & \texttt{IlIIllIIlIIllIllIlII}\\
+Problem statement & \texttt{IlIIlIlIlIlIIllIIIll}
+\end{tabular}
+\end{center}
+
+For each query $n$, compare the $n$th character in the two titles.
+Print \texttt{YES} if they differ and \texttt{NO} if they match.
+Both titles start with \texttt{Il}, so the sample query $2$ gives
+\texttt{NO}. At position $7$, the list title has \texttt{I} and the
+statement title has \texttt{l}, so the sample query $7$ gives \texttt{YES}.
+\clearpage
+\renewcommand{\problemindex}{K}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem K. HSCSA CTF\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Jeffrey Tong (edited with ai)\par}
+\vspace{11pt}
+The odd gaps in the constraints are the clue. Inspect the LaTeX math
+source for those gaps on the published statement. They use
+\verb|\phantom|, which reserves space for its argument without drawing
+it. Read the hidden arguments in order, treating the escaped braces
+as literal braces. Together they give \texttt{\{l0L\}}.
+With the \texttt{HctF} prefix, the flag is \texttt{HctF\{l0L\}}.
+
+\end{document}

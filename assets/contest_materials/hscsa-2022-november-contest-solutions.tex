@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2022 November Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2022 November Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Biking Trail\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=1,trim=110.00bp 498.28bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Child's Chinese Characters\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=2,trim=110.00bp 432.52bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Even Grid\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=3,trim=110.00bp 240.24bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Add into Zero\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=4,trim=110.00bp 215.34bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Finite Game\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=5,trim=110.00bp 112.26bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=6,trim=110.00bp 540.66bp 110.00bp 134.75bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Distributing Prizes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+\begin{center}
+\includegraphics[page=7,trim=110.00bp 122.46bp 110.00bp 144.56bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+\includegraphics[page=8,trim=110.00bp 146.14bp 110.00bp 134.75bp,clip,width=\linewidth,height=.74\textheight,keepaspectratio]{HSCSA\_Monthly\_1\_Solutions.pdf}
+\end{center}
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Good Sequences\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by William Tsin\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Count all healthy sequences of length $k$ with elements in
+$[0,k]$ that are tall, then subtract the ones that are not strong.
+The first count is $(k+1)^k-k^k$: all such sequences minus those
+that never use the value $k$.
+
+If a tall sequence is not strong, it has exactly one element equal
+to $k$; two such elements already sum to $2k$. Choose its position
+in $k$ ways. The other $k-1$ nonnegative elements must sum to at
+most $k-1$. Stars and bars followed by the hockey-stick identity
+gives
+\[
+\sum_{s=0}^{k-1}\binom{s+k-2}{k-2}
+   =\binom{2k-2}{k-1}.
+\]
+Therefore the answer is
+\[
+\boxed{(k+1)^k-k^k-k\binom{2k-2}{k-1}
+       \pmod{998244353}.}
+\]
+The printed source paragraph omitted the factor $k$ in its final
+display, while its accompanying code includes it. Use the code's
+formula. Precompute factorials and inverse factorials to $2k$,
+then evaluate powers and the binomial coefficient modulo
+$998244353$ in $O(k)$ time.
+
+\end{document}

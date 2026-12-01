@@ -1,0 +1,153 @@
+	<div class="section4">
+		<p class="sec4-title">Our Members</p>
+		<div class="sec4-subtitle">Comprised of schools from East Coast to West Coast, no schools left behind</div>
+		<div class="row members">
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://lit.lhsmathcs.org/image/Alex.jpg">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Alex(Ho Tin) Fan</div>
+						<div>
+                            <a href="https://github.com/CodeTiger927/" class="project-link-text"><i class="fab fa-github fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="https://codetiger.me/" class="project-link-text"><i class="fa fa-link fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="mailto:codetiger927@gmail.com" class="project-link-text"><i class="fas fa-envelope fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                        </div>
+						<div class="member-titles">
+							<span class="member-title">Executive</span>
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Lexington High School</span><br>
+							<span class="member-title">Problem Writer</span><br>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://lit.lhsmathcs.org/image/Egor.jpg">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Egor Gagushin</div>
+						<div>
+                            <a href="https://github.com/Eggag" class="project-link-text"><i class="fab fa-github fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="https://codeforces.com/profile/eggag32" class="project-link-text"><i class="fa fa-link fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                        </div>
+						<div class="member-titles">
+							<span class="member-title">Executive</span>
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Lexington High School</span><br>
+							<span class="member-title">Problem Writer</span><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://avatars.githubusercontent.com/u/58666340?v=4">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Jeffrey Tong</div>
+						<div>
+                            <a href="https://github.com/jwt4517" class="project-link-text"><i class="fab fa-github fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="https://codeforces.com/profile/csytrn" class="project-link-text"><i class="fa fa-link fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                        </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Montgomery Blair High School</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://www.noctemdevelopment.org/media/People/StevenTan.png">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Steven Tan</div>
+						<div>
+                           <a href="https://codeforces.com/profile/Ste" class="project-link-text"><i class="fa fa-link fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                        </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Acton-Boxborough Regional HS</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://cdn.discordapp.com/attachments/846486031561261066/901523006495539200/logo.png">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Michael Huang</div>
+						<div>
+                           <a href="https://github.com/michaelyhuang23" class="project-link-text"><i class="fab fa-github fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="mailto:yhuang23@andover.edu" class="project-link-text"><i class="fas fa-envelope fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                        </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Phillips Academy</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://cdn.discordapp.com/attachments/701304537151045682/901629954943516672/image0.jpg">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Ryan McCauley</div>
+						<div>
+                           <a href="mailto:ryanmcly@gmail.com" class="project-link-text"><i class="fas fa-envelope fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                       </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Lawton Chiles High School</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://cdn.discordapp.com/attachments/746509633719631884/901955078943035412/birby.png">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Samuel Chen</div>
+						<div>
+							<a href="mailto:samulchen2004@gmail.com" class="project-link-text"><i class="fas fa-envelope fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                       </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">Ladue Horton Watkins HS</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="card member">
+					<div style="width: 50%;margin-left: 25%">
+						<img class="member-avatar" src="https://cdn.discordapp.com/attachments/779165955552575581/931786863646220329/ethan.jfif">
+					</div>
+					<div style="width: 100%;">
+						<div class="member-name">Ethan Peng</div>
+						<div>
+							<a href="mailto:exopeng@gmail.com" class="project-link-text"><i class="fas fa-envelope fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a><a href="https://codeforces.com/profile/exopeng" class="project-link-text"><i class="fa fa-link fa-2x" aria-hidden="true" style="padding-top: 10px;margin-left: 10px;margin-right: 10px;"></i></a>
+                       </div>
+						<div class="member-titles">
+							<span class="member-title">Representative</span><br>
+							<span class="member-title">TeamsCode Organization</span><br><br>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>

@@ -1,0 +1,169 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2023 September Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2023 September Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. hihitherethere and Magic Square\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that
+
+$\begin{bmatrix}
+x + 2 & x + 7 & x + 6 \\
+x + 9 & x + 5 & x + 1 \\
+x + 4 & x + 3 & x + 8 \\
+\end{bmatrix}$
+
+is a valid magic square for all nonnegative integer $x$. Thus, to summon a problem of difficulty $d$, use $x = d - 1$, so $x + 1 = d$ is an entry in the magic square.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Lunchbox and hihitherethere\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+First, notice that if a player has to move with only odd integers left on the board, they are forced to decrement all of them for the second player to be left with only even integers; that second player thus removes all of the integers and wins, so the first player loses.
+
+Thus, if lunchbox starts with all odd integers, he loses; otherwise, he can remove all even integers and leave hihitherethere with all odd integers or an empty list, causing lunchbox to win the game.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Lunchbox and Stack\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Grant Ho (edited with ai)\par}
+\vspace{11pt}
+Lunchbox begins with a stack of height $k$. Taking one box from
+another person increases Lunchbox's height by one and decreases
+that person's height by one. The goal is a height strictly greater
+than every other person's.
+
+At every step, take from a currently tallest other stack. If one
+instead takes from a shorter stack while a taller one exists,
+exchanging that move to the taller stack raises Lunchbox by the
+same amount and can only lower the maximum competing height.
+Repeating this exchange gives an optimal sequence of tallest-first
+moves. Maintain other heights in a max-heap. While its maximum is
+at least Lunchbox's height, remove that maximum, decrease it by one,
+increase Lunchbox's height by one, and reinsert the changed height.
+The loop ends at the first valid state and its iteration count is
+the answer. Sorting followed by an ordered multiset gives the same
+greedy rule. With $M$ transfers, the heap version takes
+$O(n+M\log n)$ time.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Alex and Revolt 2\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+First of all, notice that if $N$ is one less than a power of 2, then city $N$ isn't connected to any city; all of its bits are 1, and there are no higher order bits so its AND with another city cannot be 0.
+
+Otherwise, let $N$'s binary representation have $k$ bits; it follows that the $k$-bit representation of every city's label must have at least 1 zero, and that for every index $1 \leq i \leq k$, there is a city with a single 1 bit at the $i^\text{th}$ position. So, all cities are connected to one of these single-bit numbers, which are all connected to city 1. Thus, the answer is ``YES'' if $N$ is not one less than a power of 2, and ``NO'' otherwise.
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. Pichu and Tetrominoes\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Note that if a box is possible with only S tetrominoes, then its reflection is possible with Z tetrominoes; thus, we only need to consider the Z tetromino case and run it on both the box and its reflection.
+
+Consider the leftmost unfilled cell in the bottommost unfilled row. If there is an unfilled cell directly to the right of this cell, then the horizontal orientation of the Z tetromino must be used; otherwise, the vertical orientation is forced. After filling the tetromino accordingly (or not being able to and returning ``NO''), we can proceed with the next cell and so on. If we end up tiling the entire box, we can report ``YES'' as the answer.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Lunchbox and Coins\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho and Jeffrey Tong\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+The first observation to notice is that this configuration is equivalent to having rooms $1$ and $n$ be adjacent to each other; we can pretend that the ship is a large loop of rooms instead of having $1$ and $n$ be joined by portals.
+
+After this observation, notice that it is never optimal to change direction on this loop; regardless of what path is taken, the end result of visited rooms will always form a contiguous arc on the loop. So, Lunchbox should start at a room, pick a direction, and just walk along that direction until all the coins are collected. Consider the arc which Lunchbox does not visit; all of these rooms must not have coins. As Lunchbox want to minimize the number of rooms he visits, he must maximize this arc, so the problem is equivalent to finding the largest arc which does not contain coins.
+
+We can do this by storing the endpoints of the events in a set, then sweeping from left to right over this set. By doing this, we can keep track of the regions which do and do not contain coins. (The rooms before the first one with a coin and after the last one with a coin should be handled separately.) The answer is then $n$ minus the size of this region minus 1.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Lunchbox and GCD\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ezra Furtado-Tiwari\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+Suppose that $b_1 \dots b_k$ is an optimal solution, and that $\operatorname{GCD}(b_1\dots b_k) < k$. Then, we can take the first $\operatorname{GCD}(b_1\dots b_k)$ elements of $b$, and the orzness will remain the same. Thus, for any input, there exists an optimal solution where $\operatorname{GCD}(b_1\dots b_k) = k$. In other words, we only need to search over subsequences whose length divides all of its elements and is thus equal to its orzness.
+
+To check that an orzness of $k$ is possible, we only need to see if there are at least $k$ elements which are divisible by $k$. This can be done by keeping a count of how many of each integer there is in the array; for $k = 1$ we have to sum all $5 \cdot 10^5$ counts, for $k = 2$ we must sum $5 \cdot 10^5 / 2$ counts, and so on. As $x + \frac{x}{2} + \frac{x}{3} + \dots + \frac{x}{x} = O(x\log x)$ for integer $x$, the time complexity becomes $O((5\cdot 10^5) \log (5\cdot 10^5))$ which runs in time. 
+
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Squares and Squares\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Unknown\par}
+\vspace{11pt}
+To gain a foothold on this problem, one might analyze small cases, or code a brute force algorithm to find solutions, typically in lexicographical order. This finds many solutions with many 1's where only the first 2 or 3 terms are greater than 1. Despite this, these first few terms are haphazard with no clear pattern. 
+
+Instead, we might try brute-forcing in a different way; keeping the maximum term as small as possible. Implementing this, after $n = 39$ it seems that all $n$ have a solution only using 1's, 2's and 3's; before this we can simply brute-force for an answer using the first way. Let $a$ be the number of $2$'s and $b$ be the number of $3$'s; thus, for $n > 39$ we can search for solutions where $(n - a - b) + 2a + 3b$ is a square, and $(n - a - b) + 4a + 9b$ is a square. As $a, b \leq n$, we can search for solutions to this in $O(n^2)$, but this isn't fast enough.
+
+But, we can make the observation that, representing an array with $x$ 1's, $y$ 2's, and $z$ 3's as $(x, y, z)$, if $(x, y, z)$ is a solution to $n$, then $(x + 3, y - 3, z + 1)$ is a solution to $n + 1$. Thus, we just need to generate enough solutions with a large $y$ term, then inductively form solutions until we run out of 2's.
+
+One such way to generate these solutions is to use the solution $(k^2, 12k^2, 0)$ for integer $k$, which can be found by coding up a brute force. Here, $n = 13k^2$, so the gap between generated $n$ values is about $26k$. However, the number of solved $n$ values from a single solution is $4k^2$, so we need $4k^2 \geq 26k$ thus $k \geq 7$. This yields $n = 637$; before this point, we can use the $O(n^2)$ algorithm to generate solutions, and after this point, we can solve for $k$ to generate a solution close enough (but less than) $n$ and form a solution for $n$ using that.
+
+\end{document}
