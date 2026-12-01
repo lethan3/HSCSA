@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796129094.97119 "/Users/lethan3/Documents/code/hscsa/website/HSCSA/assets/contest_materials/hscsa-2023-june-contest-solutions.tex" "hscsa-2023-june-contest-solutions.pdf" "hscsa-2023-june-contest-solutions" 1796129095.05986 2
-  "/Users/lethan3/Documents/code/hscsa/website/HSCSA/assets/contest_materials/hscsa-2023-june-contest-solutions.tex" 1796129094.65969 12412 84cbdc0b11de1f971112ac8fea3e72fa ""
+["pdflatex"] 1796129654.47173 "/Users/lethan3/Documents/code/hscsa/website/HSCSA/assets/contest_materials/hscsa-2023-june-contest-solutions.tex" "hscsa-2023-june-contest-solutions.pdf" "hscsa-2023-june-contest-solutions" 1796129654.57006 2
+  "/Users/lethan3/Documents/code/hscsa/website/HSCSA/assets/contest_materials/hscsa-2023-june-contest-solutions.tex" 1796129654.12587 12412 84cbdc0b11de1f971112ac8fea3e72fa ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/fontname/texfonts.map" 1772380719 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1772380719 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/article.cls" 1772380719 20144 b966087dda3b194755eb460d32e2ef75 ""
@@ -11,8 +11,8 @@
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1772380719 10176 c2fc1c663b3f3899ddac6e6ed3fb1d7e ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/web2c/texmf.cnf" 1772380719 43633 14bbc273cebd985e64ab1a698333eaf9 ""
   "/opt/homebrew/Cellar/texlive/20260301/share/texmf-var/web2c/pdftex/pdflatex.fmt" 1772380719 3636956 5168b884cb430e6a6336cfea08fa659a ""
-  "hscsa-2023-june-contest-solutions.aux" 1796129086.97082 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "hscsa-2023-june-contest-solutions.tex" 1796129094.65969 12412 84cbdc0b11de1f971112ac8fea3e72fa ""
+  "hscsa-2023-june-contest-solutions.aux" 1796129646.47142 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "hscsa-2023-june-contest-solutions.tex" 1796129654.12587 12412 84cbdc0b11de1f971112ac8fea3e72fa ""
   (generated)
   "hscsa-2023-june-contest-solutions.aux"
   "hscsa-2023-june-contest-solutions.log"
