@@ -18,7 +18,7 @@
 
 	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
 	<link href="../static/css/type.css" rel="stylesheet">
-	<link href="../static/css/monthly.css" rel="stylesheet" crossorigin="anonymous">
+	<link href="../static/css/monthly.css?v=december-2026" rel="stylesheet" crossorigin="anonymous">
 	<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
 	
 	<link href="../static/css/header.css?v=fixed-nav-1" rel="stylesheet">
@@ -39,38 +39,70 @@
 
 	<div class="section1">
 		<img src="../assets/logos/hscsa-purple.svg" class="logo" alt="" width="200" height="200">
-		<div class="title1">
+		<h1 class="title1">
 			Monthly Contests
-		</div>
+		</h1>
 		<div class="title2">
 			Friendly monthly contests from the High School Computer Science Clubs Association
 		</div>
 	</div>
-	<section class="monthlyMain" aria-labelledby="before-contest">
-		<h2 class="contest-section-title" id="before-contest">Before contest</h2>
+	<section class="monthlyMain" aria-labelledby="december-contest">
 		<div class="contest-update">
-			<p class="countdown-label">Time until the contest begins</p>
-			<p class="contest-countdown" id="contest-countdown" role="status" aria-live="polite">Loading countdown</p>
-			<p class="contest-dates"><time datetime="2026-12-14">December 14</time>–<time datetime="2026-12-20">20, 2026</time></p>
-			<a href="https://discord.gg/r2N8utHfbt">Join Discord for contest updates</a>
+			<div class="contest-invite">
+				<h2 class="contest-section-title" id="december-contest">December 2026 Contest</h2>
+				<p class="contest-intro">Join online through Codeforces, solve fun problems together, and meet members of other CS clubs across the country.</p>
+				<p class="contest-signup-note">Registration takes <strong>5 minutes</strong> and is non-binding: just fill out the Representative Join Form and join our Discord.</p>
+				<div class="contest-actions">
+					<a class="contest-register" href="https://forms.gle/RebQuBAmaJ9SYAQV7">Representative Join Form</a>
+					<a class="contest-discord" href="https://discord.gg/dHsG427Qqh">Join Discord</a>
+				</div>
+				<ul class="contest-highlights">
+					<li><strong>8 problems</strong> for everyone from first-time competitive programmers to experienced coders.</li>
+					<li>Authored and prepared by <strong>USACO finalists and Codeforces grandmasters.</strong></li>
+					<li><strong>Teams of 3 recommended</strong>, with a maximum team size of 4. Solo participants are welcome!</li>
+				</ul>
+				<p class="contest-resources"><a href="../archive/">Browse past problems</a> <span aria-hidden="true">·</span> <a href="../">About HSCSA</a></p>
+			</div>
+			<div class="contest-schedule">
+				<h3>Before contest</h3>
+				<p class="contest-dates"><time datetime="2026-12-14">December 14</time>–<time datetime="2026-12-20">20, 2026</time></p>
+				<div class="contest-countdown" id="contest-countdown" role="timer" aria-label="Contest countdown">
+					<span class="contest-countdown-unit">
+						<span class="contest-countdown-value" data-unit="days">–</span>
+						<span class="contest-countdown-label">days</span>
+					</span>
+					<span class="contest-countdown-unit">
+						<span class="contest-countdown-value" data-unit="hours">–</span>
+						<span class="contest-countdown-label">hours</span>
+					</span>
+					<span class="contest-countdown-unit">
+						<span class="contest-countdown-value" data-unit="minutes">–</span>
+						<span class="contest-countdown-label">minutes</span>
+					</span>
+					<span class="contest-countdown-unit">
+						<span class="contest-countdown-value" data-unit="seconds">–</span>
+						<span class="contest-countdown-label">seconds</span>
+					</span>
+				</div>
+			</div>
 		</div>
 	</section>
 	<div class="section2">
 		<p class="sec2-title">Format & Infos</p>
 		<div class="sec2-mission">
-			This is a <b>team-based</b> contest targeted to clubs. Ask your club to form teams of up to <b>4</b> members. The contest will consist of <b>3-8</b> problems of a wide range of difficulties, from bronze to easy platinum. Enter this friendly inter-club tournament and win glory for your club! Also <a href="https://discord.gg/r2N8utHfbt">join our Discord Server</a> to discuss and retrieve the latest information.
+			HSCSA contests bring school clubs together to solve programming problems at a range of difficulties. Find details for the December round above, or view our past problems in the <a href="../archive/">archive</a>.
 		</div>
 		<div class="sec2-row">
 			<div>
 				<div class="message-header">Encourage Teamwork</div>
 				<div class="message-missions-content">
-					You will work together as <b>a team of up to 4</b> to solve the challenges. We guarantee the problems will bring your club members together while learning fun CS concepts! Furthermore, you can even contribute to our contest by <b>proposing problems</b>.
+					Work together to solve challenges and learn new CS concepts with your club. You can also contribute to future contests by <b>proposing problems</b>.
 				</div>
 			</div>
 			<div>
 				<div class="message-header">Learn & Practice</div>
 				<div class="message-missions-content">
-					Our contest includes problems of all difficulties, ranging from USACO Bronze to easy Platinum. We guarantee there are <b>fun and appropriate problems for everyone</b>. Improve your USACO skills by competing in our contests! Waiting for our next contest to start and want a little practice? View our past rounds in the <a href="../archive/">archive</a>.
+					Our contest includes problems of all difficulties, ranging from USACO Bronze to easy Platinum. We guarantee there are <b>fun and appropriate problems for everyone</b>. Improve your USACO and competitive programming skills by competing in our contests! Waiting for our next contest to start and want a little practice? View our past rounds in the <a href="../archive/">archive</a>.
 				</div>
 			</div>
 			<div>
@@ -90,29 +122,44 @@
 	<script>
 		(() => {
 			const countdown = document.querySelector('#contest-countdown');
+			const values = {
+				days: countdown.querySelector('[data-unit="days"]'),
+				hours: countdown.querySelector('[data-unit="hours"]'),
+				minutes: countdown.querySelector('[data-unit="minutes"]'),
+				seconds: countdown.querySelector('[data-unit="seconds"]')
+			};
 			const start = new Date(2026, 11, 14);
 			const end = new Date(2026, 11, 21);
+			let contestMessage;
+
+			function showMessage(message) {
+				if (message !== contestMessage) {
+					countdown.classList.add('contest-countdown--message');
+					countdown.textContent = message;
+					contestMessage = message;
+				}
+			}
 
 			function updateCountdown() {
 				const now = new Date();
 				if (now >= end) {
-					countdown.textContent = 'The contest has concluded';
+					showMessage('The contest has concluded');
 					return;
 				}
 				if (now >= start) {
-					countdown.textContent = 'The contest is underway';
+					showMessage('The contest is underway');
 					return;
 				}
 
-				const minutes = Math.ceil((start - now) / 60000);
-				const days = Math.floor(minutes / 1440);
-				const hours = Math.floor((minutes % 1440) / 60);
-				const remainingMinutes = minutes % 60;
-				countdown.textContent = `${days}d ${hours}h ${remainingMinutes}m`;
+				const seconds = Math.ceil((start - now) / 1000);
+				values.days.textContent = Math.floor(seconds / 86400);
+				values.hours.textContent = Math.floor((seconds % 86400) / 3600);
+				values.minutes.textContent = Math.floor((seconds % 3600) / 60);
+				values.seconds.textContent = seconds % 60;
 			}
 
 			updateCountdown();
-			window.setInterval(updateCountdown, 60000);
+			window.setInterval(updateCountdown, 1000);
 		})();
 	</script>
 </body>
