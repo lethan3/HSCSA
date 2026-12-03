@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Contest Rules | HSCSA</title>
+	<meta name="description" content="Contest format, scoring, fair play, and team setup for HSCSA programming contests.">
+	<link rel="icon" href="../assets/logos/hscsa-purple.svg">
+	<link rel="stylesheet" href="../static/css/type.css">
+	<link rel="stylesheet" href="../static/css/header.css?v=rules-nav-1">
+	<link rel="stylesheet" href="../static/css/rules.css?v=copy-prompt">
+	<link rel="stylesheet" href="../static/css/footer.css?v=footer-bottom-1">
+</head>
+<body>
+	<header class="site-header">
+		<nav class="site-nav" aria-label="Primary">
+			<a class="site-brand" href="../">
+				<img src="../assets/logos/hscsa-blue.svg" alt="" width="32" height="32">
+				<span>HSCSA</span>
+			</a>
+			<a class="site-nav-link" href="../monthly/">Contest</a>
+			<a class="site-nav-link" href="./" aria-current="page">Rules</a>
+			<a class="site-nav-link" href="../archive/">Archive</a>
+			<a class="site-nav-link" href="../schools/">Schools</a>
+			<a class="site-nav-link" href="../members/">Members</a>
+		</nav>
+	</header>
+	<main>
+		<h1 class="rules-heading">Contest Rules</h1>
+		<article class="rules-content">
+			<section aria-labelledby="contest-format">
+				<h2 id="contest-format">Contest Format</h2>
+				<ul>
+					<li><strong>Start time and duration.</strong> Teams may start a Codeforces virtual contest at any time during the announced contest window, which typically lasts a week. School representatives receive the contest link when the window opens. If your team starts before the window closes, you get the full 75 minutes from your start time, even if the window closes before you finish.</li>
+					<li><strong>Team size.</strong> We recommend teams of three. The maximum team size is four.</li>
+					<li><strong>Scoring.</strong> We use ICPC-style scoring without penalties for incorrect submissions. Teams are ranked by number of problems solved. For tied teams, add up the time from the team’s start to its first accepted submission for each solved problem. The lower total ranks higher.</li>
+				</ul>
+			</section>
+			<section aria-labelledby="fair-play">
+				<h2 id="fair-play">Fair Play and Allowed Materials</h2>
+				<ul>
+					<li><strong>Devices and participation.</strong> You may use as many devices as you like and communicate through any method that does not involve live help (see the <a href="#live-help">live-help rule below</a>). You may compete only once per contest, on a single team.</li>
+					<li><strong>Problem discussion.</strong> Discuss problems only with your teammates until both your team has finished and the contest window has closed. After that, share or discuss problems outside your team only in the designated post-contest discussion channel. A school representative or executive grants access.</li>
+					<li><strong>Clarifications during the contest.</strong> Send questions about a problem to your school representative or an executive. Responses are given only for ambiguous statements or problem errors, and address only the ambiguity or error.</li>
+					<li><strong>Code and reference materials.</strong> Codeforces contest rules apply. If they conflict with these rules, the HSCSA contest rules take precedence. You may use prewritten code and templates. If you use AI-generated code, provide a timestamped link showing that it was generated before the contest window opened. You may search for static resources, but do not look up solutions to contest problems until both your team has finished and the contest window has closed. To avoid AI overviews in search results, add <code>-ai</code> to the end of your query.</li>
+					<li id="live-help"><strong>Live help.</strong> Live help of any kind is prohibited, whether online or offline, from a person, an AI tool, or another source, except for the <a href="#ai-exceptions">AI exceptions below</a>.</li>
+					<li id="ai-exceptions"><strong>AI exceptions.</strong> You may use basic code completion, provided you do not enter a natural-language description of the task. You may also translate a problem statement into another natural language. For translation, you must use the prompt below and replace <code>[language]</code> with the name of the target language.</li>
+				</ul>
+				<figure class="translation-prompt">
+					<figcaption>Required translation prompt (adapted from <a href="https://info.atcoder.jp/entry/llm-rules-en">AtCoder</a>)</figcaption>
+					<blockquote id="translation-prompt-text">
+						<p>The following text or image is a problem statement from an ongoing HSCSA contest. During an ongoing HSCSA contest, only the translation of the problem statement is allowed. Any other outputs such as summaries of the problem statement, algorithms, or strategies are strictly prohibited. Please provide only the translation of the problem statement into [language].</p>
+					</blockquote>
+					<div class="translation-prompt-actions" hidden>
+						<button type="button" id="copy-translation-prompt">Copy prompt</button>
+						<span id="copy-prompt-status" role="status"></span>
+					</div>
+				</figure>
+				<p><strong>Enforcement.</strong> Executives and contest organizers may disqualify submissions, teams, or both if they reasonably believe the fair-play rules were broken.</p>
+			</section>
+			<section aria-labelledby="recommendations">
+				<h2 id="recommendations">Team Setup Recommendations</h2>
+				<p>We recommend that each member create a Codeforces account and that club members form a Codeforces team. This lets teammates join on their own accounts and submit from their own devices.</p>
+				<p>On a four-person team, the member whose account is outside the contest registration must send any code they want to submit to a teammate whose account is registered for the contest.</p>
+				<p><strong>Technical issues.</strong> Contact an HSCSA executive if you run into a technical issue, such as a Codeforces outage or an accidental virtual start.</p>
+			</section>
+		</article>
+	</main>
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<span>© 2026 HSCSA</span>
+			<a href="https://discord.gg/r2N8utHfbt">Join our Discord</a>
+		</div>
+	</footer>
+	<script>
+		const promptText = document.querySelector("#translation-prompt-text p");
+		const copyButton = document.querySelector("#copy-translation-prompt");
+		const copyStatus = document.querySelector("#copy-prompt-status");
+
+		copyButton.addEventListener("click", async () => {
+			copyStatus.textContent = "";
+			try {
+				await navigator.clipboard.writeText(promptText.textContent.trim());
+				copyStatus.textContent = "Copied to clipboard.";
+			} catch {
+				copyStatus.textContent = "Couldn’t copy. Select and copy the prompt above.";
+			}
+		});
+
+		copyButton.parentElement.hidden = false;
+	</script>
+</body>
+</html>

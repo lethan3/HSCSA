@@ -1,0 +1,16 @@
+body { margin: 0; color: #10243a; background: #f0f0f0; }
+.schools-heading { padding: 40px 16px; background: #469ae6; text-align: center; }
+.schools-heading h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 3.75rem); line-height: 1.15; }
+.schools-heading p { max-width: 42rem; margin: 10px auto 0; font-size: 1.125rem; line-height: 1.5; }
+.school-section { max-width: 72rem; margin-inline: auto; padding: 36px 16px 0; }
+.school-section:last-of-type { padding-bottom: 64px; }
+.school-section h2 { margin: 0 0 16px; font-size: 2rem; line-height: 1.2; }
+.schools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 20px; }
+.school-card { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 3px 12px rgb(16 36 58 / 14%); }
+.school-card img { display: block; width: 100%; height: 190px; object-fit: cover; background: #fff; }
+.school-card > div { padding: 18px; }
+.school-card h3 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+.school-card p { margin: 10px 0 0; line-height: 1.5; }
+.school-card p strong { display: block; font-size: 0.875rem; color: #175990; text-transform: uppercase; letter-spacing: 0.04em; }
+.school-card-logo img { object-fit: contain; padding: 28px; box-sizing: border-box; }
+@media (max-width: 560px) { .schools-heading { padding-block: 32px; } .school-section { padding-top: 28px; } .schools-grid { gap: 16px; } }
