@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setmainfont[UprightFont=texgyrepagella-regular.otf,BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]{texgyrepagella-regular.otf}
+\setsansfont[UprightFont=texgyreheros-regular.otf,BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]{texgyreheros-regular.otf}
+\geometry{top=1.16in,bottom=.83in,left=.82in,right=.82in,headheight=36pt,headsep=16pt,footskip=29pt}
+\definecolor{hsnavy}{HTML}{102842}
+\definecolor{hsblue}{HTML}{157FB8}
+\definecolor{hsmuted}{HTML}{5D6C7C}
+\hypersetup{hidelinks,pdftitle={HSCSA 2026 December Contest Solutions},pdfauthor={HSCSA}}
+\graphicspath{{source_assets/}}
+\renewcommand{\t}[1]{\texttt{#1}}
+\newcommand{\contesttitle}{HSCSA 2026 December Contest}
+\newcommand{\problemindex}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[width=1.27in]{hscsa-logo.png}}
+\fancyhead[R]{\parbox[b]{4.85in}{\raggedleft\sffamily\bfseries\color{hsnavy}\small\contesttitle}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\parbox[t]{.47\textwidth}{\raggedright\sffamily\color{hsmuted}\fontsize{7.5}{9}\selectfont\contesttitle}}
+\fancyfoot[C]{\sffamily\color{hsnavy}\footnotesize Problem \problemindex}
+\fancyfoot[R]{\sffamily\color{hsnavy}\footnotesize\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\sloppy
+\begin{document}
+
+\renewcommand{\problemindex}{A}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem A. Fair and Square\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Ethan Lee (edited with ai)\par}
+\vspace{11pt}
+Print a checkerboard. In row $i$ and column $j$, print \texttt{C} if $i+j$ is even and \texttt{V} otherwise. Print a newline after each row.
+
+A square of side $s$ has $s^2$ cells. If this number is even, $s$ must be even too. Pair up consecutive cells in each row of the slice, starting at its left edge. Every pair contains one chocolate cell and one vanilla cell, regardless of where the slice begins. This accounts for every cell, so the two flavors occur equally often.
+
+The construction takes $O(nm)$ time and $O(1)$ extra space when printed directly.
+\clearpage
+\renewcommand{\problemindex}{B}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem B. Minimizing Sum\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Daniel Kim (edited with ai)\par}
+\vspace{11pt}
+The smallest value we can reach is $\min(n,5)$. Indeed, two positive integers with sum at most $4$ have product at most $4$. Thus no operation can take us from $5$ or more to a value below $5$. Checking the factor pairs for $1,2,3,4$ shows that no such value can decrease either.
+
+For $n\le 5$, output zero operations. Otherwise repeat the following until $n=5$, recording each pair before updating $n$.
+\begin{itemize}
+\item If $n$ is odd, use $(1,n)$ to increase it to the even number $n+1$.
+\item Now use $(2,n/2)$ to replace the current value by $2+n/2$.
+\end{itemize}
+Print the length of the recorded list followed by its pairs in order.
+
+To check the operation limit, let $d=n-5$ at the start of an iteration. The two cases both give
+\[
+ d_{\mathrm{new}}=\left\lfloor\frac{d}{2}\right\rfloor.
+\]
+Since $n\le 10^9$, at most $30$ iterations, or $60$ operations, suffice. The only temporary increase is by one, so all values stay below $2\cdot10^9$. Time and space are $O(\log n)$.
+\clearpage
+\renewcommand{\problemindex}{C}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem C. Lunchbox and Snek\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Grant Ho\quad\textbullet\quad Analysis by Jeffrey Tong (edited with ai)\par}
+\vspace{11pt}
+Write $N=nm$. A single cell gives happiness $0$. On a longer one-dimensional board the snek must go straight, so neighboring indices differ by exactly $1$.
+
+For $n,m\ge 2$, color the grid like a checkerboard. Consecutive segments alternate colors, so any two adjacent cells must have indices of opposite parity. Their difference is odd. The largest possible odd difference is $N-1$ for even $N$ and $N-2$ for odd $N$.
+
+\textbf{Even area.} Transpose if necessary so that $n$ is even. Start at the top left, reserve column $1$ for the return trip and snake across columns $2$ through $m$, alternating direction each row. The last row ends in column $2$. Step left, then go up column $1$ until just below the starting cell. This gives a path through every cell whose endpoints are adjacent, hence a cycle if we join them. Its happiness is $N-1$.
+
+\textbf{Odd area.} Both dimensions are odd and at least $3$. Build the cycle above on the first $n-1$ rows. Its bottom row contains every horizontal edge. For each pair of columns $(1,2),(3,4),\ldots,(m-2,m-1)$, replace the corresponding bottom edge with a detour down, across and back up. We now have a cycle through every cell except the bottom right.
+
+Rotate this construction by $180^\circ$ so the omitted cell is the top left. Start there, step onto the cycle and follow it through all remaining cells. Segments $2$ and $N$ are neighbors, attaining $N-2$.
+
+Only the dimensions and their parity are needed to print the answer, so time and space are $O(1)$.
+\clearpage
+\renewcommand{\problemindex}{D}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem D. Pichu and Paint\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Ethan Lee\quad\textbullet\quad Analysis by Ethan Lee\par}
+\vspace{11pt}
+If one directly simulates the statement, even after halting execution after the grid is completely overtaken by the blob of highest color, this will take $O(n^3)$ time, which is too slow for $n = 1000$.
+
+However, by writing a brute force program or by analyzing some samples, we may notice that the result of the simulation is equivalent to treating every blob separately, then overlaying the results on top of each other with the highest colors on top. Since there are at most $10$ blobs, for each cell, we can evaluate which colors will reach this cell in $t$ seconds and take the one with the highest color via comparing the Manhattan distance to each blob to $t$. This method takes $O(n^2k)$ time, so it is efficient enough.
+\clearpage
+\renewcommand{\problemindex}{E}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem E. HSCSA Tag\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Jeffrey Tong\quad\textbullet\quad Analysis by Unknown (edited with ai)\par}
+\vspace{11pt}
+Let $d$ be the number of clockwise single steps from Alex to William, computed modulo $6$. Either player can stay still or advance one step. From an odd vertex they can also advance two steps.
+
+\textbf{Choose Alex} when $d=1$, when $d=2$, or when $d=3$ and Alex is on an odd vertex.
+\begin{itemize}
+\item Capture William immediately if possible.
+\item Otherwise, for $d=2$ Alex is on an even vertex. Advance one step. For $d=3$ advance two steps. In both cases Alex lands on an odd vertex immediately behind William, who is on an even vertex. William can only stay or move one step, so Alex catches him next turn.
+\end{itemize}
+
+\textbf{Choose William} in all other cases. Let $b=6-d$ be the distance William trails Alex. Initially $b=1$ or $2$, or $b=3$ with Alex on an even vertex. Alex cannot catch William on this move. If Alex stays, stay too. If he advances $s$ steps, advance $b+s-2$ steps to finish exactly two behind him.
+\begin{itemize}
+\item For $b=1$, the response is zero or one step.
+\item For $b=2$, copy Alex's move. Both vertices have the same parity, so any two-step move is legal for both.
+\item For $b=3$, Alex can only advance one step. William starts on an odd vertex and can advance two.
+\end{itemize}
+This preserves a winning position for William through all $1000$ turns.
+
+Print the chosen name first. Flush after each output and stop immediately if the players meet. Each turn takes $O(1)$ time and space.
+\clearpage
+\renewcommand{\problemindex}{F}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem F. Pichu and Canopy\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Gareth Lee\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+A tree occupies its center and its four orthogonal neighbors. All five cells lie inside the property exactly when the center lies in
+\[
+ [x_1+1,x_2-1]\times[y_1+1,y_2-1].
+\]
+If either interval is empty, return zero.
+
+\textbf{Finding the pattern.} The diagram has a center at the origin. Along the same row the pattern repeats every five columns. Moving one row up shifts the centers two columns right. Thus the center columns in five consecutive rows starting at $y=0$ have residues $0,2,4,1,3$ modulo $5$. Equivalently, $x\equiv 2y\pmod 5$.
+
+One way to check this pattern is to look at $x-2y$ modulo $5$. Starting at a center, its four neighbors change that value by $1,-1,2,-2$. These give all four nonzero residues, so every grid cell has exactly one candidate center at distance at most one.
+
+\textbf{Counting.} Let $C(L,R,r)$ count integers in $[L,R]$ congruent to $r$ modulo $5$. Then
+\[
+ C(L,R,r)=\left\lfloor\frac{R-r}{5}\right\rfloor-
+ \left\lfloor\frac{L-1-r}{5}\right\rfloor.
+\]
+Group rows by their residue $r$ and multiply the number of rows by the number of valid centers per row. The answer is
+\[
+ \sum_{r=0}^4 C(y_1+1,y_2-1,r)\, C(x_1+1,x_2-1,2r\bmod 5).
+\]
+Use signed 64-bit arithmetic and floor division for negative coordinates. Alternatively, find the first matching value $L+((r-L)\bmod 5)$ using a remainder in $[0,4]$, then count every fifth value through $R$. Each test case takes constant time and space.
+\clearpage
+\renewcommand{\problemindex}{G}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem G. Online Dynamic MST\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Daniel Kim\quad\textbullet\quad Analysis by Daniel Kim (edited with ai)\par}
+\vspace{11pt}
+Kruskal's algorithm processes edges from lightest to heaviest, accepting an edge exactly when its endpoints are in different components. Here every new edge is heavier than all previous edges. Deleting the $x$ heaviest edges removes a suffix of the active edges in insertion order.
+
+Keep a disjoint-set union structure (DSU), a component count initially equal to $n$, a 64-bit total weight initially zero, and a stack with one record for every active edge.
+
+\begin{description}
+\item[Insert.] Find the roots of the two endpoints. If they agree, push a marker for a rejected edge. Otherwise attach the smaller component's root to the larger one's root. Save the child root, parent root, previous parent size and edge weight on the stack. Add the weight to the total and decrement the component count.
+\item[Remove.] Pop $x$ records, counting rejected edges too. A marker requires no further action. For a merge, make the child a root again, restore the parent's old size, subtract the weight and increment the component count.
+\item[Query.] Print the total if there is one component, or $-1$ otherwise. Flush the output before reading the next query.
+\end{description}
+
+\textbf{Why rollback works.} Each Kruskal decision depends only on lighter edges. Inserting an edge leaves every earlier decision valid. When a record is popped, all later merges have already been undone, so restoring the saved fields exactly recovers the previous forest. By induction the DSU always represents Kruskal's forest for the current graph.
+
+Use union by size without path compression. Each increase in a vertex's depth at least doubles its component size, giving $O(\log n)$ time per find. Each insertion is undone at most once, so $m$ queries take $O(n+m\log(n+1))$ total time and $O(n+m)$ space.
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Daniel and Bubbles\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Bing-Dong Liu\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+\textbf{When can we finish?} A row of length $2k$ can be erased exactly when no color occurs more than $k$ times. Every pop removes at most one of each color. Conversely, if a color occurs $k$ times, remove an adjacent pair across a boundary of that color. If two colors occur $k$ times, this removes one of each. If no color occurs $k$ times, remove any adjacent unlike pair. In each case the remaining maximum is at most $k-1$, so induction finishes the proof.
+
+There are $(n/2)^2$ even-length subarrays for even $n$. Subtract those with a strict majority, counting separately for each color $c$. No subarray can have two strict majorities. Use a 64-bit answer.
+
+\textbf{Prefix heights.} Give $c$ weight $+1$ and every other color weight $-1$. Let $h_i$ be the sum through index $i$, starting at $h_0=0$. The interval $(i,j]$ is bad for $c$ exactly when $h_i<h_j$ and the two heights have equal parity, since every step flips parity.
+
+Maintain frequencies $F[v]$ of visited heights and two counts $B_p$ of visited heights strictly below the current height $h$ with parity $p$. Start with $F[0]=1$ and both counts zero. For each step:
+\begin{itemize}[nosep]
+\item Going up, add $F[h]$ to $B_{h\bmod 2}$ before incrementing $h$.
+\item Going down, decrement $h$ first, then subtract $F[h]$ from $B_{h\bmod 2}$.
+\end{itemize}
+Only the crossed level changes membership. Subtract $B_{h\bmod 2}$ from the answer, then increment $F[h]$.
+
+\textbf{Skipping long gaps.} Store the occurrence positions of each color. Between occurrences, process downward steps only until the running minimum is reached. Every further step to a new minimum contributes zero, and both counts stay zero. Jump directly to the end of this gap and update the minimum. Include the gap after the last occurrence.
+
+To record skipped first visits for free, initialize $F[v]=1$ for $-n\le v\le0$ and zero above. A lower level is never read before it is reached, so this prepayment is safe. Do not increment $F$ again on first visits to new minima. Offset indices by $n$ and undo only explicit increments after each color.
+
+Every explicit descent cancels a previous ascent. A color occurring $f_c$ times therefore costs $O(f_c+1)$ work, giving $O(n)$ total time and space.
+\end{document}
