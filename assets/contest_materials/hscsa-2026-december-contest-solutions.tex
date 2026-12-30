@@ -215,4 +215,35 @@ Only the crossed level changes membership. Subtract $B_{h\bmod 2}$ from the answ
 To record skipped first visits for free, initialize $F[v]=1$ for $-n\le v\le0$ and zero above. A lower level is never read before it is reached, so this prepayment is safe. Do not increment $F$ again on first visits to new minima. Offset indices by $n$ and undo only explicit increments after each color.
 
 Every explicit descent cancels a previous ascent. A color occurring $f_c$ times therefore costs $O(f_c+1)$ work, giving $O(n)$ total time and space.
+\clearpage
+\renewcommand{\problemindex}{H}
+{\sffamily\color{hsblue}\bfseries\small CONTEST SOLUTIONS\par}
+\vspace{3pt}
+{\sffamily\color{hsnavy}\bfseries\fontsize{18}{22}\selectfont Problem H. Daniel and Bubbles (alternate solution)\par}
+\vspace{4pt}
+{\color{hsblue}\rule{\linewidth}{.7pt}\par}
+\vspace{1pt}
+{\sffamily\color{hsmuted}\fontsize{9}{11}\selectfont Problem by Bing-Dong Liu\quad\textbullet\quad Analysis by AI.\par}
+\vspace{11pt}
+\textbf{Divide and conquer in $O(n\log n)$.} As on the previous page, start with $(n/2)^2$ even-length subarrays and subtract those with a strict majority. We can count these without maintaining prefix heights across long gaps.
+
+Split the current interval into two nearly equal halves. Recursively count bad subarrays inside each half, stopping at singletons. Every remaining subarray crosses the split, so it consists of a nonempty suffix of the left half and a nonempty prefix of the right half.
+
+\textbf{How far do we need to scan?} Fix a color $c$ that occurs $f_c$ times in the current interval. If it forms a strict majority in a subarray of length $\ell$, then $\ell/2<f_c$. Set $K=2f_c-1$. We only need to scan up to $K$ positions on each side of the split, stopping at the interval boundaries.
+
+Give each occurrence of $c$ weight $+1$ and every other position weight $-1$. Write $x$ for the sum of a left suffix and $y$ for the sum of a right prefix. The combined sum is positive exactly when $c$ is a strict majority. Each weight is odd, so the sum also has the same parity as the combined length. We therefore need
+\[
+ x+y\in\{2,4,6,\ldots\},\qquad\text{or equivalently}\qquad
+ x\in\{2-y,4-y,6-y,\ldots\}.
+\]
+
+\textbf{Count in steps of two.} Scan leftward from the split, incrementing $S[x]$ for each running sum $x$. Then process $v=K,K-1,\ldots,-K$ in descending order, updating
+\[
+ S[v]\gets S[v]+S[v+2].
+\]
+Use an offset of $K$ for negative indices and leave two extra zero entries above $K$. Now $S[v]$ counts all left suffixes with sum at least $v$ and of the same parity as $v$. Scan rightward and add $S[2-y]$ to the bad count for each running sum $y$. For example, if $y=3$, we count left sums $-1,1,3,\ldots$ but exclude $0$, which would give an odd length.
+
+Each bad subarray crosses exactly one recursive split at which its endpoints first separate, and only one color has a strict majority. Thus it is counted exactly once.
+
+\textbf{Complexity.} For an interval of length $m$, tally colors in an array and reset only the entries touched. Building and clearing $S$ and scanning both sides cost $O(f_c)$ per color. Since $\sum_c f_c=m$, each recursion level takes $O(n)$ time. The total is $O(n\log n)$ time and $O(n)$ auxiliary space. Use a 64-bit answer.
 \end{document}
